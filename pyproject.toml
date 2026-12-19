@@ -1,0 +1,26 @@
+# trim_intro -- repair PTS-reset TS recordings, detect the intro/music
+# end from audio features, and trim to MP4.
+# Lives in ~/video-trim-venv/trim-intro/; symlink at ~/.local/bin/trim_intro.
+#   /opt/homebrew/bin/python3 -m venv ~/video-trim-venv
+#   ~/video-trim-venv/bin/pip install -e ~/video-trim-venv/trim-intro
+# Tested with Homebrew Python 3.15.2 (cp315 wheels for all deps).
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trim-intro"
+version = "1.0.0"
+description = "Repair concatenated PTS-reset TS files, detect intro end, trim to MP4"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.5",
+    "scipy>=1.18",
+    "librosa>=1.1",
+]
+
+[tool.setuptools]
+py-modules = ["trim_intro"]
+
+[project.scripts]
+trim_intro = "trim_intro:main"
