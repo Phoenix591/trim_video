@@ -17,6 +17,7 @@ dependencies = [
     "numpy>=2.5",
     "scipy>=1.18",
     "librosa>=1.1",
+    "openai-whisper",
 ]
 
 [tool.setuptools]
